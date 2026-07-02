@@ -321,6 +321,8 @@ const StyledDashboardContent = styled.div<{
       padding: ${theme.sizeUnit * 4}px;
       box-sizing: border-box;
       overflow-y: visible;
+      border: 1px solid ${theme.colorBorder};
+      border-radius: ${theme.borderRadius}px;
 
       // transitionable traits to show filter relevance
       transition:
@@ -329,15 +331,13 @@ const StyledDashboardContent = styled.div<{
         box-shadow ${theme.motionDurationMid} ease-in-out;
 
       &.fade-in {
-        border-radius: ${theme.borderRadius}px;
         box-shadow:
           inset 0 0 0 2px ${theme.colorPrimary},
           0 0 0 3px ${addAlpha(theme.colorPrimary, 0.1)};
       }
 
       &.fade-out {
-        border-radius: ${theme.borderRadius}px;
-        box-shadow: 0 0 0 1px ${addAlpha(theme.colorBorder, 0.5)};
+        box-shadow: none;
       }
 
       & .missing-chart-container {
