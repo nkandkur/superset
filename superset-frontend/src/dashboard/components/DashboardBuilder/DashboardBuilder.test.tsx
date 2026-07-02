@@ -607,10 +607,18 @@ test('should render chart holder tiles with a colorBorder border', () => {
     useTheme: true,
   });
 
-  const contentWrapper = getByTestId('dashboard-content-wrapper');
-  expect(contentWrapper).toHaveStyleRule(
+  const dashboardContent =
+    getByTestId('dashboard-content-wrapper').querySelector('.dashboard-content')!;
+  expect(dashboardContent).toHaveStyleRule(
     'border',
     `1px solid ${supersetTheme.colorBorder}`,
+    {
+      target: '.dashboard-component-chart-holder',
+    },
+  );
+  expect(dashboardContent).toHaveStyleRule(
+    'border-radius',
+    `${supersetTheme.borderRadius}px`,
     {
       target: '.dashboard-component-chart-holder',
     },
