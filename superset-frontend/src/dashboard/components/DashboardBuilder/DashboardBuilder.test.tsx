@@ -623,3 +623,36 @@ test('should maintain layout when switching between tabs', async () => {
   expect(gridContainer).toBeInTheDocument();
   expect(tabPanels.length).toBeGreaterThan(0);
 });
+
+test('should render chart holder fade-out border using colorBorder token without alpha', () => {
+  (useStoredSidebarWidth as jest.Mock).mockImplementation(() => [
+    100,
+    jest.fn(),
+  ]);
+  (fetchFaveStar as jest.Mock).mockReturnValue({ type: 'mock-action' });
+  (setActiveTab as jest.Mock).mockReturnValue({ type: 'mock-action' });
+
+  const { getByTestId } = render(<DashboardBuilder />, {
+    useRedux: true,
+    store: storeWithState({
+      ...mockState,
+      dashboardLayout: undoableDashboardLayout,
+    }),
+    useDnd: true,
+    useRouter: true,
+    useTheme: true,
+  });
+
+  const dashboardContent = getByTestId(
+    'dashboard-content-wrapper',
+  ).querySelector('.dashboard-content') as HTMLElement;
+  expect(dashboardContent).toBeInTheDocument();
+
+  expect(dashboardContent).toHaveStyleRule(
+    'box-shadow',
+    `0 0 0 1px ${supersetTheme.colorBorder}`,
+    {
+      target: '.dashboard-component-chart-holder.fade-out',
+    },
+  );
+});
