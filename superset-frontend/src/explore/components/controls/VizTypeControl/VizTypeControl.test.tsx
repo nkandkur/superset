@@ -278,6 +278,34 @@ describe('VizTypeControl', () => {
     ).not.toBeInTheDocument();
   });
 
+  test('Clear search button has accessible name and clears input', async () => {
+    await waitForRenderWrapper();
+
+    const searchInput = screen.getByTestId(getTestId('search-input'));
+
+    // No clear button before typing
+    expect(
+      screen.queryByRole('button', { name: 'Clear search' }),
+    ).not.toBeInTheDocument();
+
+    // Type a search term
+    userEvent.type(searchInput, 'pie');
+
+    // Clear search button should appear with the correct accessible name
+    const clearButton = await screen.findByRole('button', {
+      name: 'Clear search',
+    });
+    expect(clearButton).toBeInTheDocument();
+
+    // Click the clear button
+    userEvent.click(clearButton);
+
+    // Search input should be cleared
+    await waitFor(() => {
+      expect(searchInput).toHaveValue('');
+    });
+  });
+
   test('Submit on viz type double-click', async () => {
     await waitForRenderWrapper();
     userEvent.click(screen.getByRole('tab', { name: 'All charts' }));
