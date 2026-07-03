@@ -278,6 +278,22 @@ describe('VizTypeControl', () => {
     ).not.toBeInTheDocument();
   });
 
+  test('Clear search button has accessible label', async () => {
+    await waitForRenderWrapper();
+
+    // Type in the search input to make the clear button appear
+    userEvent.type(
+      screen.getByTestId(getTestId('search-input')),
+      'time series',
+    );
+
+    // Verify the clear search button is present with the correct aria-label
+    const clearButton = await screen.findByRole('button', {
+      name: 'Clear search',
+    });
+    expect(clearButton).toBeInTheDocument();
+  });
+
   test('Submit on viz type double-click', async () => {
     await waitForRenderWrapper();
     userEvent.click(screen.getByRole('tab', { name: 'All charts' }));
