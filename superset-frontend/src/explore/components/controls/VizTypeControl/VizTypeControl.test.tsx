@@ -338,6 +338,20 @@ describe('VizTypeControl', () => {
     expect(defaultProps.onChange).toHaveBeenCalledWith(VizType.BigNumberTotal);
   });
 
+  test('Clear search icon has accessible name and button role', async () => {
+    await waitForRenderWrapper();
+
+    const searchInput = screen.getByTestId(getTestId('search-input'));
+    userEvent.type(searchInput, 'pie');
+
+    const clearButton = await screen.findByRole('button', {
+      name: 'Clear search',
+    });
+    expect(clearButton).toBeInTheDocument();
+    expect(clearButton).toHaveAttribute('aria-label', 'Clear search');
+    expect(clearButton).toHaveAttribute('tabindex', '0');
+  });
+
   test('Handle category switching between different chart types', async () => {
     await waitForRenderWrapper();
 
